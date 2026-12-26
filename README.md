@@ -32,3 +32,12 @@ Replace the example courses and deadlines in dist/app.js after the real course s
 Dark mode is the default. The header button switches to light mode and saves the choice in `ee-calendar.theme` in browser storage. `theme.js` restores the preference before styles paint; unavailable storage falls back to dark without affecting the toggle. Both palettes are defined in `theme.css` with muted gold accents.
 
 Writing now appears as two independent rows, WRIT 2130F (Semester 1) and WRIT 2130G (Semester 2). Base EE defaults to F on/G off; AISE defaults to G on/F off. Existing semester selections migrate once to these checkbox states, then both can be toggled independently. Removing either variant affects only that variant. The old semester selector has been removed. Checkbox changes save in the normal course preferences. Each sidebar row has a persistent remove button; removed courses can be restored with +. Selected courses in the catalogue also have checkboxes for mobile access. Suffix reference: https://welcome.uwo.ca/next-steps/prepare/choosing-your-courses.html
+
+## Personal semester groups
+The sidebar groups courses under collapsible Semester 1 and Semester 2 headings using each course’s catalogue term. Full-year courses initially appear in both groups while remaining one course for filtering and counts. Each row retains its independent checkbox and remove button.
+
+Drag the grip onto either semester heading or course list to move the course. Collapsed headings accept drops and open after a move. The grip also works as a click/keyboard button to switch semesters, and selected courses in the catalogue have a semester selector for touch/keyboard access. Full-year courses can be restored to both semesters through that selector.
+
+Assignments are saved in `ee-calendar.v2.semesterOverrides`; expanded states use `ee-calendar.v2.semesterPanels`. These placements survive reloads and route changes. They organize the student’s course list without renaming course codes, changing section choices, enabling courses, or retiming deadlines. “Use route courses” restores the catalogue semester assignments along with the route’s course defaults.
+
+Run `node tests/routes.cjs`, `node tests/writing.cjs`, and `node tests/semesters.cjs` from the project directory.
