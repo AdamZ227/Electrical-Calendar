@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>EE grade calculator</title>
+<meta name="claude:search" content="A grade calculator for second-year Electrical Engineering courses. The overall average is at the top, then semester tabs and a course list beside the open course, drawn as blocks as wide as each part's weight and as tall as your mark. Shows what you need for a target and which must-pass clauses are at risk, with what-if mode, summer courses, editable weights and backups. Links to 2026 progression sheets, overload and absence forms, advisor booking and term dates. Also called a grade tracker or final grade calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Track your marks in second-year Electrical Engineering at Western, with each course's must-pass clauses built in.">
+<script>try{if(localStorage.getItem('ee-grades.theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="calc/calculator.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><span>EE</span> Grades</a>
+  <nav><button type="button" id="feedbackButton">Feedback</button><button type="button" id="themeButton"></button></nav>
+</header>
+<main>
+  <section id="setupPage" hidden></section>
+  <section id="gradesPage" hidden><h1 class="gc-sr">Your grades</h1><div id="calculator"></div></section>
+  <section id="feedbackPage" hidden><h1>Feedback</h1><p class="lead">Found a wrong weight or a missing course? Say so here.</p><div id="feedbackForm"></div><div id="feedbackList" class="gf-inbox"></div></section>
+</main>
+<dialog id="coursesDialog" aria-labelledby="coursesTitle"></dialog>
+<footer>Made by students. Not an official Western University site.</footer>
+<script src="catalog.js"></script>
+<script src="calc/grading.js"></script>
+<script src="calc/links.js"></script>
+<script src="calc/engine.js"></script>
+<script src="calc/calculator.js"></script>
+<script src="calc/feedback.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
